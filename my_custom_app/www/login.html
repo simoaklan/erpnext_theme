@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --dark-blue: #153351;
+            --gold: #BA9F63;
+            --light-blue: #B1D8E0;
+            --light-gray: #DAE1E3;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--dark-blue), var(--light-blue));
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeBody 1s ease;
+        }
+@keyframes fadeBody {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+        .login-box {
+            background: var(--white);
+            width: 430px;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            border-top: 6px solid var(--gold);
+        }
+
+        /* الشعار */
+        .login-logo img {
+            width: 280px;
+            margin-bottom: 0px;
+            filter: drop-shadow(0px 5px 12px rgba(0,0,0,0.28));
+        }
+
+        h2 {
+            margin-top: 0px;
+            margin-bottom: 35px;
+            font-size: 28px;
+            color: var(--dark-blue);
+            font-weight: 800;
+        }
+
+        /* مجموعة الحقول */
+    .input-group {
+    position: relative;
+    margin-bottom: 25px;
+    width: 85%;          
+    margin-left: auto;   
+    margin-right: auto;  
+}
+
+
+        /* الحقل */
+        .input-group input {
+            width: 75%;
+            padding: 14px 45px 14px 45px;
+            border-radius: 10px;
+            background: var(--light-gray);
+            border: 2px solid #ccc;
+            font-size: 16px;
+            outline: none;
+            text-align: right;
+            transition: all 0.3s;
+            color: #333;
+            background: rgba(255,255,255,0.20);
+            backdrop-filter: blur(10px);
+        }
+
+        .input-group input:focus {
+            border-color: var(--gold);
+            background: var(--white);
+            box-shadow: 0 0 6px rgba(186,159,99,0.4);
+        }
+
+        /* أيقونة داخل يمين الحقل */
+        .input-group .icon-right {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: var(--dark-blue);
+        }
+
+        /* زر إظهار كلمة السر */
+        .input-group .toggle-password {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: var(--dark-blue);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* زر تسجيل الدخول */
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--dark-blue);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(21,51,81,0.4);
+        }
+
+        button:hover {
+            background: var(--gold);
+            box-shadow: 0 6px 20px rgba(186,159,99,0.4);
+            transform: translateY(-2px);
+        }
+
+        .forgot-password {
+            display: block;
+            margin-top: 12px;
+            font-size: 14px;
+            color: #616161;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            color: var(--dark-blue);
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+
+<div class="login-box">
+
+
+    <div class="login-logo">
+        <img src="/assets/my_custom_app/shams.png" alt="Shams Solutions Logo">
+    </div>
+
+    <h2>تسجيل الدخول للنظام</h2>
+
+    <form id="loginForm">
+
+        <!-- اسم المستخدم -->
+        <div class="input-group">
+            <input type="text" id="usr" placeholder="اسم المستخدم أو البريد" required>
+            <i class="fa-solid fa-user icon-right"></i>
+        </div>
+
+        <!-- كلمة المرور -->
+        <div class="input-group">
+            <input type="password" id="pwd" placeholder="كلمة المرور" required>
+            <i class="fa-solid fa-lock icon-right"></i>
+
+            <span class="toggle-password" onclick="togglePwd()">
+                <i id="eye" class="fa-solid fa-eye-slash"></i>
+            </span>
+        </div>
+
+        <button type="submit">تسجيل الدخول</button>
+    </form>
+
+    <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+</div>
+
+<script>
+function togglePwd() {
+    const pwd = document.getElementById("pwd");
+    const eye = document.getElementById("eye");
+
+    if (pwd.type === "password") {
+        pwd.type = "text";
+        eye.classList.remove("fa-eye-slash");
+        eye.classList.add("fa-eye");
+    } else {
+        pwd.type = "password";
+        eye.classList.remove("fa-eye");
+        eye.classList.add("fa-eye-slash");
+    }
+}
+
+document.getElementById("loginForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const usr = document.getElementById("usr").value;
+    const pwd = document.getElementById("pwd").value;
+
+    const res = await fetch("/api/method/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: `usr=${encodeURIComponent(usr)}&pwd=${encodeURIComponent(pwd)}`,
+        credentials: "include"
+    });
+
+    const data = await res.json();
+
+    if (data.message === "Logged In") {
+        window.location.href = "/app";
+    } else {
+        alert("خطأ في تسجيل الدخول. يرجى التحقق من اسم المستخدم وكلمة المرور.");
+    }
+});
+</script>
+
+</body>
+</html>
